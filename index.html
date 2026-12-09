@@ -305,6 +305,38 @@
       margin-top: 0.25rem;
     }
 
+    .data-table-wrap {
+      padding: 0.75rem 1.15rem 1.15rem;
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      white-space: nowrap;
+    }
+
+    table.data-table th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    table.data-table td:first-child,
+    table.data-table th:first-child {
+      text-align: left;
+      font-weight: 500;
+    }
+
     .missing-note {
       display: none;
       padding: 0.75rem 1rem;
@@ -419,6 +451,7 @@
       <li class="toc-sub"><a href="#sub-class-acc">2.2 Class-Level Accuracy (Tables 6–9)</a></li>
       <li class="toc-sub"><a href="#sub-mia-eval">2.3 MIA Recall Evaluation (Tables 10–17)</a></li>
       <li class="toc-sub"><a href="#sub-mia-plots">2.4 MIA Recall Difference Plots</a></li>
+      <li class="toc-sub"><a href="#sub-svc-dist">2.5 SVC Output Distinguishability</a></li>
       <li><a href="#sec-recovery">3. Shallow Dememorization &amp; Recovery</a></li>
     </ul>
   </aside>
@@ -897,7 +930,91 @@
         </div>
         <div class="missing-note">Missing SVG files: <code>figures/mia_prob_OPS_class-level.svg</code> / <code>figures/mia_prob_OPS_subset-level.svg</code></div>
       </div>
+
+<!-- Subsection 2.5: SVC Output Distinguishability -->
+      <h3 id="sub-svc-dist">2.5 Output Distribution Distinguishability via SVC (Class 2)</h3>
+      <p>We employ an SVC classifier to distinguish the output probability distributions on $D_{uc}$ of models before and after unlearning $D_u$ from those of the corresponding RT model. As shown in the tables below, unlearning undermines the indistinguishability from the gold-standard RT model provided by unlearnability, as reflected by the substantial increase in ROC-AUC. This unnatural distributional shift relative to the unseen-sample RT baseline helps explain why post-unlearning MIA recall can exceed RT. Notably, without unlearnability data, the output distributions of a clean-trained model and its corresponding RT model would be almost perfectly distinguishable, resulting in an AUC close to $1$.</p>
+
+      <div class="artifact-box" id="tab_svc_class_level">
+        <div class="artifact-header">
+          <span class="artifact-tag">SVC ROC-AUC · Class-Level Unlearning (Class 2)</span>
+        </div>
+        <div class="artifact-caption">
+          <strong>Class-level Unlearning (Class 2).</strong> SVC ROC-AUC distinguishing output probability distributions on $D_{uc}$ before and after unlearning (IF) from the RT model. <span class="red-arrow">&uarr;</span> indicates higher distinguishability after unlearning.
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>AUC</th>
+                <th>UE-s</th>
+                <th>TUE</th>
+                <th>PUE</th>
+                <th>OPS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Before vs RT</td>
+                <td>0.5948</td>
+                <td>0.5439</td>
+                <td>0.5401</td>
+                <td>0.5871</td>
+              </tr>
+              <tr>
+                <td>Unlearned (IF) vs RT</td>
+                <td>0.6853 <span class="red-arrow">&uarr;</span></td>
+                <td>0.7418 <span class="red-arrow">&uarr;</span></td>
+                <td>0.7653 <span class="red-arrow">&uarr;</span></td>
+                <td>0.8361 <span class="red-arrow">&uarr;</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="artifact-box" id="tab_svc_subset_level">
+        <div class="artifact-header">
+          <span class="artifact-tag">SVC ROC-AUC · Subset-Level Unlearning (Class 2)</span>
+        </div>
+        <div class="artifact-caption">
+          <strong>Subset-level Unlearning (Class 2).</strong> SVC ROC-AUC distinguishing output probability distributions on $D_{uc}$ before and after unlearning (CU) from the RT model. <span class="red-arrow">&uarr;</span> indicates higher distinguishability after unlearning.
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>AUC</th>
+                <th>UE-s</th>
+                <th>TUE</th>
+                <th>PUE</th>
+                <th>OPS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Before vs RT</td>
+                <td>0.5528</td>
+                <td>0.5193</td>
+                <td>0.5504</td>
+                <td>0.5237</td>
+              </tr>
+              <tr>
+                <td>Unlearned (CU) vs RT</td>
+                <td>0.8969 <span class="red-arrow">&uarr;</span></td>
+                <td>0.8622 <span class="red-arrow">&uarr;</span></td>
+                <td>0.8565 <span class="red-arrow">&uarr;</span></td>
+                <td>0.8901 <span class="red-arrow">&uarr;</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
     </section>
+
+
 
     <!-- Section 3: Shallow Dememorization & Recovery Attacks -->
     <section class="card" id="sec-recovery">
