@@ -841,7 +841,7 @@
 
 <!-- Subsection 2.5: SVC Output Distinguishability -->
       <h3 id="sub-svc-dist">2.5 Output Distribution Distinguishability via SVC</h3>
-      <p>We employ an SVC classifier to distinguish the output probability distributions on $D_{uc}$ of models before and after unlearning $D_u$ from those of the corresponding RT model. As shown in the tables below, unlearning undermines the indistinguishability from the gold-standard RT model provided by unlearnability, as reflected by the substantial increase in ROC-AUC. This unnatural distributional shift relative to the unseen-sample RT baseline helps explain why post-unlearning MIA recall can exceed RT. Notably, without unlearnability data, the output distributions of a clean-trained model and its corresponding RT model would be almost perfectly distinguishable, resulting in an AUC close to $1$.</p>
+      <p>We employ an SVC classifier to distinguish the output probability distributions on $D_{uc}$ of ResNet-18 models before and after unlearning $D_u$ from those of the corresponding RT model. As shown in the tables below, unlearning undermines the indistinguishability from the gold-standard RT model provided by unlearnability, as reflected by the substantial increase in ROC-AUC. This unnatural distributional shift relative to the unseen-sample RT baseline helps explain why post-unlearning MIA recall can exceed RT. Notably, without unlearnability data, the output distributions of a clean-trained model and its corresponding RT model would be almost perfectly distinguishable, resulting in an AUC close to $1$.</p>
 
       <div class="artifact-box" id="tab_svc_class_level">
         <div class="artifact-header">
