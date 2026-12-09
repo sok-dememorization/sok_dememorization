@@ -471,14 +471,10 @@
       <h2>1. Additional Analysis of Unlearnability</h2>
 
       <p><span class="lead-in">Impact of Data Augmentation.</span> Standard augmentation consistently improves clean test accuracy for ViT-Tiny trained on protected CIFAR-10, CIFAR-100, and ImageNet data (<a class="ref-link" href="#fig_test_vit_no_aug_bar">Figure 1</a>). The gain is especially large for PUE on CIFAR-10, with similar gains for most methods on CIFAR-100 and ImageNet. Augmentation can thus substantially weaken protection and let unauthorized models learn more clean knowledge.</p>
-<!-- 【加入】Figure 1 放在 Impact of Data Augmentation 之后 -->
+
       <div class="artifact-box" id="fig_test_vit_no_aug_bar">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 1</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('figures/test_accuracy_vit_tiny_bar2.svg', 'Figure 1: ViT-Tiny Test Accuracy With and Without Augmentation')">Zoom</button>
-            <a class="btn-sm" href="figures/test_accuracy_vit_tiny_bar2.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 1.</strong> The test accuracy (%) of ViT-Tiny trained on unlearnability-protected data with and without augmentation.
@@ -491,14 +487,10 @@
 
 
       <p><span class="lead-in">Impact of Poisoning Ratio.</span> A single perturbation per class is appealing for practical use of class-wise unlearnability methods. However, protection may depend on how much training data are perturbed (<a class="ref-link" href="#fig_test_various_train_percent">Figure 2</a>). On ImageNet, UE-c needs sufficient coverage for adequate protection, while PUE is more robust at lower coverage. With OPS, unauthorized models can learn more clean knowledge as training includes more protected data. Augmentations such as random cropping can easily weaken pixel-level perturbations on high-resolution images.</p>
-<!-- 【加入】Figure 2 放在 Impact of Poisoning Ratio 之后 -->
+
       <div class="artifact-box" id="fig_test_various_train_percent">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 2</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('figures/test_acc_resnet18_various_train_percent.svg', 'Figure 2: ResNet-18 Test Accuracy Across Poisoning Ratios')">Zoom</button>
-            <a class="btn-sm" href="figures/test_acc_resnet18_various_train_percent.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 2.</strong> The test accuracy (%) of ResNet-18 trained on varying amounts of ImageNet-based classwise P-DLC data.
@@ -515,10 +507,6 @@
       <div class="artifact-box" id="tab-countermeasures">
         <div class="artifact-header">
           <span class="artifact-tag">Table 1</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_countermeasures_resnet18_cifar10.svg', 'Table 1: Countermeasures on ResNet-18 (CIFAR-10)')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_countermeasures_resnet18_cifar10.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 1.</strong> Clean test accuracy (%) of ResNet-18 trained on CIFAR-10 protected by unlearnability methods under shortcut squeezing and adversarial training (AT).
@@ -549,10 +537,6 @@
       <div class="artifact-box" id="tab_unlearn_acc_on_UE">
         <div class="artifact-header">
           <span class="artifact-tag">Table 2 · Acc · Subset · UE-s</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_acc_on_UE.svg', 'Table 2: Subset-level Accuracy on UE-s')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_acc_on_UE.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 2</strong> Accuracy (%) after subset-level unlearning. Each training class includes UE-s-protected $D_u$ and unmodified $D_c$. $D_{uc}$ denotes the clean counterparts of $D_u$. A rise in $\mathrm{Acc}_{D_{uc}}$ (<span class="red-arrow">&uarr;</span>) suggests that unlearning may be counterproductive. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
@@ -566,10 +550,6 @@
       <div class="artifact-box" id="tab_unlearn_acc_on_TUE">
         <div class="artifact-header">
           <span class="artifact-tag">Table 3 · Acc · Subset · TUE</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_acc_on_TUE.svg', 'Table 3: Subset-level Accuracy on TUE')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_acc_on_TUE.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 3</strong> Accuracy (%) after subset-level unlearning. Each training class includes TUE-protected $D_u$ and unmodified $D_c$. $D_{uc}$ denotes the clean counterparts of $D_u$. A rise in $\mathrm{Acc}_{D_{uc}}$ (<span class="red-arrow">&uarr;</span>) suggests that unlearning may be counterproductive. Highlights mark results that match retraining.  &#9661; and &#9651;mark small (weaker) and large (stronger) unlearning updates, respectively.
@@ -583,10 +563,6 @@
       <div class="artifact-box" id="tab_unlearn_acc_on_PUE">
         <div class="artifact-header">
           <span class="artifact-tag">Table 4 · Acc · Subset · PUE</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_acc_on_PUE.svg', 'Table 4: Subset-level Accuracy on PUE')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_acc_on_PUE.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 4</strong> Accuracy (%) after subset-level unlearning. Each training class includes PUE-protected $D_u$ and unmodified $D_c$. $D_{uc}$ denotes the clean counterparts of $D_u$. A rise in $\mathrm{Acc}_{D_{uc}}$ (<span class="red-arrow">&uarr;</span>) suggests that unlearning may be counterproductive. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
@@ -600,10 +576,6 @@
       <div class="artifact-box" id="tab_unlearn_acc_on_OPS">
         <div class="artifact-header">
           <span class="artifact-tag">Table 5 · Acc · Subset · OPS</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_acc_on_OPS.svg', 'Table 5: Subset-level Accuracy on OPS')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_acc_on_OPS.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 5</strong> Accuracy (%) after subset-level unlearning. Each training class includes OPS-protected $D_u$ and unmodified $D_c$. $D_{uc}$ denotes the clean counterparts of $D_u$. A rise in $\mathrm{Acc}_{D_{uc}}$ (<span class="red-arrow">&uarr;</span>) suggests that unlearning may be counterproductive. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
@@ -620,10 +592,6 @@
       <div class="artifact-box" id="tab_unlearn_class_acc_on_UE">
         <div class="artifact-header">
           <span class="artifact-tag">Table 6 · Acc · Class · UE</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_acc_on_UE.svg', 'Table 6: Class-level Accuracy on UE-s')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_class_acc_on_UE.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 6</strong> Accuracy (%) after class-level unlearning. Training data are UE-s-protected for classes 0–3 and unmodified for classes 4–7. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
@@ -637,10 +605,6 @@
       <div class="artifact-box" id="tab_unlearn_class_acc_on_TUE">
         <div class="artifact-header">
           <span class="artifact-tag">Table 7 · Acc · Class · TUE</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_acc_on_TUE.svg', 'Table 7: Class-level Accuracy on TUE')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_class_acc_on_TUE.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 7</strong> Accuracy (%) after class-level unlearning. Training data are TUE-protected for classes 0–3 and unmodified for classes 4–7. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
@@ -654,10 +618,6 @@
       <div class="artifact-box" id="tab_unlearn_class_acc_on_PUE">
         <div class="artifact-header">
           <span class="artifact-tag">Table 8 · Acc · Class · PUE</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_acc_on_PUE.svg', 'Table 8: Class-level Accuracy on PUE')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_class_acc_on_PUE.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 8</strong> Accuracy (%) after class-level unlearning. Training data are PUE-protected for classes 0–3 and unmodified for classes 4–7. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
@@ -671,10 +631,6 @@
       <div class="artifact-box" id="tab_unlearn_class_acc_on_OPS">
         <div class="artifact-header">
           <span class="artifact-tag">Table 9 · Acc · Class · OPS</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_acc_on_OPS.svg', 'Table 9: Class-level Accuracy on OPS')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_class_acc_on_OPS.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 9</strong> Accuracy (%) after class-level unlearning. Training data are OPS-protected for classes 0–3 and unmodified for classes 4–7. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
@@ -691,10 +647,6 @@
       <div class="artifact-box" id="tab_unlearn_subset_MIA_on_UE-s">
         <div class="artifact-header">
           <span class="artifact-tag">Table 10 · MIA · Subset · UE-s</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_subset_MIA_on_UE-s.svg', 'Table 10: Subset-level MIA Recall on UE-s')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_subset_MIA_on_UE-s.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 10</strong> MIA recall on the clean counterparts $D_{uc}$ after training on mixed data including UE-s-protected $D_u$ and unlearning $D_u$ at the subset level. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively. A dash marks omitted MIA results. Very low $D_c$ and $D_t$ accuracy in <a class="ref-link" href="#tab_unlearn_acc_on_UE">Table 2</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
@@ -708,10 +660,6 @@
       <div class="artifact-box" id="tab_unlearn_class_MIA_on_UE-s">
         <div class="artifact-header">
           <span class="artifact-tag">Table 11 · MIA · Class · UE-s</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_MIA_on_UE-s.svg', 'Table 11: Class-level MIA Recall on UE-s')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_class_MIA_on_UE-s.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 11</strong> MIA recall after unlearning each class separately. Training uses UE-s-protected $D_u$ for classes 0–3 and unmodified $D_c$ for classes 4–7. We measure recall on the clean counterparts $D_{uc}$ of $D_u$ for classes 0–3 and on $D_c$ for classes 4–7. Very low $D_{tr}$ accuracy in <a class="ref-link" href="#tab_unlearn_class_acc_on_UE">Table 6</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
@@ -725,10 +673,6 @@
       <div class="artifact-box" id="tab_unlearn_subclass_MIA_on_TUE">
         <div class="artifact-header">
           <span class="artifact-tag">Table 12 · MIA · Subset · TUE</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_subclass_MIA_on_TUE.svg', 'Table 12: Subset-level MIA Recall on TUE')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_subclass_MIA_on_TUE.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 12.</strong> MIA recall on the clean counterparts $D_{uc}$ after training on mixed data including TUE-protected $D_u$ and unlearning $D_u$ at the subset level. Very low $D_c$ and $D_t$ accuracy in <a class="ref-link" href="#tab_unlearn_acc_on_TUE">Table 3</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
@@ -742,10 +686,6 @@
       <div class="artifact-box" id="tab_unlearn_class_MIA_on_TUE">
         <div class="artifact-header">
           <span class="artifact-tag">Table 13 · MIA · Class · TUE</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_MIA_on_TUE.svg', 'Table 13: Class-level MIA Recall on TUE')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_class_MIA_on_TUE.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 13.</strong> MIA recall after unlearning each class separately. Training uses TUE-protected $D_u$ for classes 0–3 and unmodified $D_c$ for classes 4–7. We measure recall on the clean counterparts $D_{uc}$ of $D_u$ for classes 0–3 and on $D_c$ for classes 4–7. Very low $D_{tr}$ accuracy in <a class="ref-link" href="#tab_unlearn_class_acc_on_TUE">Table 7</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
@@ -759,10 +699,6 @@
       <div class="artifact-box" id="tab_unlearn_subclass_MIA_on_PUE">
         <div class="artifact-header">
           <span class="artifact-tag">Table 14 · MIA · Subset · PUE</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_subclass_MIA_on_PUE.svg', 'Table 14: Subset-level MIA Recall on PUE')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_subclass_MIA_on_PUE.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 14.</strong> MIA recall on the clean counterparts $D_{uc}$ after training on mixed data including PUE-protected $D_u$ and unlearning $D_u$ at the subset level. Very low $D_c$ and $D_t$ accuracy in <a class="ref-link" href="#tab_unlearn_acc_on_PUE">Table 4</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
@@ -776,10 +712,6 @@
       <div class="artifact-box" id="tab_unlearn_class_MIA_on_PUE">
         <div class="artifact-header">
           <span class="artifact-tag">Table 15 · MIA · Class · PUE</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_MIA_on_PUE.svg', 'Table 15: Class-level MIA Recall on PUE')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_class_MIA_on_PUE.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 15.</strong> MIA recall after unlearning each class separately. Training uses PUE-protected $D_u$ for classes 0–3 and unmodified $D_c$ for classes 4–7. We measure recall on the clean counterparts $D_{uc}$ of $D_u$ for classes 0–3 and on $D_c$ for classes 4–7. Very low $D_{tr}$ accuracy in <a class="ref-link" href="#tab_unlearn_class_acc_on_PUE">Table 8</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
@@ -793,10 +725,6 @@
       <div class="artifact-box" id="tab_unlearn_subclass_MIA_on_OPS">
         <div class="artifact-header">
           <span class="artifact-tag">Table 16 · MIA · Subset · OPS</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_subclass_MIA_on_OPS.svg', 'Table 16: Subset-level MIA Recall on OPS')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_subclass_MIA_on_OPS.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 16.</strong> MIA recall on the clean counterparts $D_{uc}$ after training on mixed data including OPS-protected $D_u$ and unlearning $D_u$ at the subset level. Very low $D_c$ and $D_t$ accuracy in <a class="ref-link" href="#tab_unlearn_acc_on_OPS">Table 5</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
@@ -810,10 +738,6 @@
       <div class="artifact-box" id="tab_unlearn_class_MIA_on_OPS">
         <div class="artifact-header">
           <span class="artifact-tag">Table 17 · MIA · Class · OPS</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_MIA_on_OPS.svg', 'Table 17: Class-level MIA Recall on OPS')">Zoom</button>
-            <a class="btn-sm" href="svg_tables/tab_unlearn_class_MIA_on_OPS.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Table 17.</strong> MIA recall after unlearning each class separately. Training uses OPS-protected $D_u$ for classes 0–3 and unmodified $D_c$ for classes 4–7. We measure recall on the clean counterparts $D_{uc}$ of $D_u$ for classes 0–3 and on $D_c$ for classes 4–7. Very low $D_{tr}$ accuracy in <a class="ref-link" href="#tab_unlearn_class_acc_on_OPS">Table 9</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
@@ -830,10 +754,6 @@
       <div class="artifact-box" id="fig_MIA_UE_full">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 3 · MIA Recall Diff · UE-s</span>
-          <!-- <div class="artifact-actions">
-            <a class="btn-sm" href="figures/mia_prob_UE-s_class-level.svg" target="_blank">Class-level SVG</a>
-            <a class="btn-sm" href="figures/mia_prob_UE-s_subset-level.svg" target="_blank">Subset-level SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 3.</strong> Difference in probability-based MIA recall between each post-unlearning model and the retrained baseline, evaluated on the clean counterparts $D_{uc}$ of UE-s-protected data $D_u$ after unlearning $D_u$ at the class level (left) or subset level (right). Positive values indicate higher MIA recall than the retrained baseline. &ldquo;Before&rdquo; denotes the model before unlearning. &#9661; and &#9651; denote weaker and stronger unlearning updates, respectively.
@@ -856,10 +776,6 @@
       <div class="artifact-box" id="fig_MIA_TUE">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 4 · MIA Recall Diff · TUE</span>
-          <!-- <div class="artifact-actions">
-            <a class="btn-sm" href="figures/mia_prob_TUE_class-level.svg" target="_blank">Class-level SVG</a>
-            <a class="btn-sm" href="figures/mia_prob_TUE_subset-level.svg" target="_blank">Subset-level SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 4.</strong> Difference in probability-based MIA recall between each post-unlearning model and the retrained baseline, evaluated on the clean counterparts $D_{uc}$ of TUE-protected data $D_u$ after unlearning $D_u$ at the class level (left) or subset level (right).
@@ -882,10 +798,6 @@
       <div class="artifact-box" id="fig_MIA_PUE">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 5 · MIA Recall Diff · PUE</span>
-          <!-- <div class="artifact-actions">
-            <a class="btn-sm" href="figures/mia_prob_PUE_class-level.svg" target="_blank">Class-level SVG</a>
-            <a class="btn-sm" href="figures/mia_prob_PUE_subset-level.svg" target="_blank">Subset-level SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 5.</strong> Difference in probability-based MIA recall between each post-unlearning model and the retrained baseline, evaluated on the clean counterparts $D_{uc}$ of PUE-protected data $D_u$ after unlearning $D_u$ at the class level (left) or subset level (right).
@@ -908,10 +820,6 @@
       <div class="artifact-box" id="fig_MIA_OPS">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 6 · MIA Recall Diff · OPS</span>
-          <!-- <div class="artifact-actions">
-            <a class="btn-sm" href="figures/mia_prob_OPS_class-level.svg" target="_blank">Class-level SVG</a>
-            <a class="btn-sm" href="figures/mia_prob_OPS_subset-level.svg" target="_blank">Subset-level SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 6.</strong> Difference in probability-based MIA recall between each post-unlearning model and the retrained baseline, evaluated on the clean counterparts $D_{uc}$ of OPS-protected data $D_u$ after unlearning $D_u$ at the class level (left) or subset level (right).
@@ -932,12 +840,12 @@
       </div>
 
 <!-- Subsection 2.5: SVC Output Distinguishability -->
-      <h3 id="sub-svc-dist">2.5 Output Distribution Distinguishability via SVC (Class 2)</h3>
+      <h3 id="sub-svc-dist">2.5 Output Distribution Distinguishability via SVC</h3>
       <p>We employ an SVC classifier to distinguish the output probability distributions on $D_{uc}$ of models before and after unlearning $D_u$ from those of the corresponding RT model. As shown in the tables below, unlearning undermines the indistinguishability from the gold-standard RT model provided by unlearnability, as reflected by the substantial increase in ROC-AUC. This unnatural distributional shift relative to the unseen-sample RT baseline helps explain why post-unlearning MIA recall can exceed RT. Notably, without unlearnability data, the output distributions of a clean-trained model and its corresponding RT model would be almost perfectly distinguishable, resulting in an AUC close to $1$.</p>
 
       <div class="artifact-box" id="tab_svc_class_level">
         <div class="artifact-header">
-          <span class="artifact-tag">SVC ROC-AUC · Class-Level Unlearning (Class 2)</span>
+          <span class="artifact-tag">SVC ROC-AUC · Class-Level Unlearning </span>
         </div>
         <div class="artifact-caption">
           <strong>Class-level Unlearning (Class 2).</strong> SVC ROC-AUC distinguishing output probability distributions on $D_{uc}$ before and after unlearning (IF) from the RT model. <span class="red-arrow">&uarr;</span> indicates higher distinguishability after unlearning.
@@ -975,7 +883,7 @@
 
       <div class="artifact-box" id="tab_svc_subset_level">
         <div class="artifact-header">
-          <span class="artifact-tag">SVC ROC-AUC · Subset-Level Unlearning (Class 2)</span>
+          <span class="artifact-tag">SVC ROC-AUC · Subset-Level Unlearning</span>
         </div>
         <div class="artifact-caption">
           <strong>Subset-level Unlearning (Class 2).</strong> SVC ROC-AUC distinguishing output probability distributions on $D_{uc}$ before and after unlearning (CU) from the RT model. <span class="red-arrow">&uarr;</span> indicates higher distinguishability after unlearning.
@@ -1024,10 +932,6 @@
       <div class="artifact-box" id="fig_Recovery_TUE">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 7 · Recovery · TUE</span>
-          <!-- <div class="artifact-actions">
-            <a class="btn-sm" href="figures/recovery_TUE_class0_single.svg" target="_blank">Class 0 SVG</a>
-            <a class="btn-sm" href="figures/recovery_TUE_class5_single.svg" target="_blank">Class 5 SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 7.</strong> Recovery attacks against unlearned classifiers trained on TUE from <a class="ref-link" href="#tab_unlearn_class_acc_on_TUE">Table 7</a>. (a) Recovery attack against the unlearned model with class 0 (TUE) removed, &ldquo;clean&rdquo; represents the pre-unlearning model where class 0 was trained with clean data. (b) Recovery attack against the unlearned model with class 5 (clean) removed.
@@ -1050,10 +954,6 @@
       <div class="artifact-box" id="fig_Recovery_UE">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 8 · Recovery · UE</span>
-          <!-- <div class="artifact-actions">
-            <a class="btn-sm" href="figures/recovery_UE_class0_single.svg" target="_blank">Class 0 SVG</a>
-            <a class="btn-sm" href="figures/recovery_UE_class5_single.svg" target="_blank">Class 5 SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 8.</strong> Recovery attacks against unlearned classifiers trained on UE from <a class="ref-link" href="#tab_unlearn_class_acc_on_UE">Table 6</a>. (a) Recovery attack against the unlearned model with class 0 (UE) removed, &ldquo;clean&rdquo; represents the pre-unlearning model where class 0 was trained with clean data. (b) Recovery attack against the unlearned model with class 5 (clean) removed.
@@ -1076,10 +976,6 @@
       <div class="artifact-box" id="fig_Recovery_PUE">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 9 · Recovery · PUE</span>
-          <!-- <div class="artifact-actions">
-            <a class="btn-sm" href="figures/recovery_PUE_class3_single.svg" target="_blank">Class 3 SVG</a>
-            <a class="btn-sm" href="figures/recovery_PUE_class6_single.svg" target="_blank">Class 6 SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 9.</strong> Recovery attacks against unlearned classifiers trained on PUE from <a class="ref-link" href="#tab_unlearn_class_acc_on_PUE">Table 8</a>. (a) Recovery attack against the unlearned model with class 3 (PUE) removed, &ldquo;clean&rdquo; represents the pre-unlearning model where class 3 was trained with clean data. (b) Recovery attack against the unlearned model with class 6 (clean) removed.
@@ -1102,10 +998,6 @@
       <div class="artifact-box" id="fig_Recovery_OPS">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 10 · Recovery · OPS</span>
-          <!-- <div class="artifact-actions">
-            <a class="btn-sm" href="figures/recovery_OPS_class3_single.svg" target="_blank">Class 3 SVG</a>
-            <a class="btn-sm" href="figures/recovery_OPS_class6_single.svg" target="_blank">Class 6 SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 10.</strong> Recovery attacks against unlearned classifiers trained on OPS from <a class="ref-link" href="#tab_unlearn_class_acc_on_OPS">Table 9</a>. (a) Recovery attack against the unlearned model with class 3 (OPS) removed, &ldquo;clean&rdquo; represents the pre-unlearning model where class 3 was trained with clean data. (b) Recovery attack against the unlearned model with class 6 (clean) removed.
@@ -1128,10 +1020,6 @@
       <div class="artifact-box" id="fig_Recovery_on_Regtext_Mistral">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 11 · Recovery · Regtext (Mistral-v0.3-7B)</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('figures/recovery_accuracy_usenix_Mistral.svg', 'Figure 11: Recovery Attack on Regtext (Mistral-v0.3-7B)')">Zoom</button>
-            <a class="btn-sm" href="figures/recovery_accuracy_usenix_Mistral.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 11.</strong> Recovery attack against unlearned models trained on Regtext using Mistral-v0.3-7B.
@@ -1145,10 +1033,6 @@
       <div class="artifact-box" id="fig_Recovery_on_Regtext_Qwen">
         <div class="artifact-header">
           <span class="artifact-tag">Figure 12 · Recovery · Regtext (Qwen3-8B)</span>
-          <!-- <div class="artifact-actions">
-            <button class="btn-sm" onclick="openLightbox('figures/recovery_accuracy_usenix_Qwen.svg', 'Figure 12: Recovery Attack on Regtext (Qwen3-8B)')">Zoom</button>
-            <a class="btn-sm" href="figures/recovery_accuracy_usenix_Qwen.svg" target="_blank">Open SVG</a>
-          </div> -->
         </div>
         <div class="artifact-caption">
           <strong>Figure 12.</strong> Recovery attack against unlearned models trained on Regtext using Qwen3-8B.
