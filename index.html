@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Additional Experiment Results — SoK: Data Unlearnability Meets Machine Unlearning</title>
+
+  <!-- MathJax for rendering inline LaTeX math ($D_u$, $D_{uc}$, 	riangledown, etc.) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      color: #e0e7ff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 860px;
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar TOC */
+    aside.toc {
+      position: sticky;
+      top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 3rem);
+      overflow-y: auto;
+    }
+
+    aside.toc h2 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 0.75rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    aside.toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    aside.toc li {
+      margin-bottom: 0.35rem;
+    }
+
+    aside.toc li.toc-sub {
+      padding-left: 0.85rem;
+      font-size: 0.86rem;
+    }
+
+    aside.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    aside.toc a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    section.card h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    section.card h3 {
+      margin-top: 1.6rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.12rem;
+      color: #1e293b;
+    }
+
+    p {
+      margin: 0 0 1rem 0;
+    }
+
+    .lead-in {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    a.ref-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a.ref-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Table & Figure Cards */
+    .artifact-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin: 1.5rem 0;
+      overflow: hidden;
+    }
+
+    .artifact-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1.1rem;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .artifact-tag {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+
+    .artifact-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-sm {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .artifact-caption {
+      padding: 0.85rem 1.15rem 0.25rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .artifact-caption strong {
+      color: #0f172a;
+    }
+
+    .red-arrow {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .artifact-media {
+      padding: 0.75rem 1.15rem 1.15rem;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .artifact-media img {
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+      cursor: zoom-in;
+      border-radius: 4px;
+    }
+
+    .artifact-media.narrow img {
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .pair-item {
+      text-align: center;
+    }
+
+    .pair-item img {
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .pair-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .missing-note {
+      display: none;
+      padding: 0.75rem 1rem;
+      margin: 0.5rem 1.15rem 1rem;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.88);
+      padding: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-toolbar {
+      width: 100%;
+      max-width: 1400px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f8fafc;
+      margin-bottom: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .lightbox-close {
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lightbox-stage {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 1rem;
+      max-width: 96vw;
+      max-height: 85vh;
+      overflow: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .lightbox-stage img {
+      display: block;
+      max-width: none;
+      width: auto;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      aside.toc {
+        position: static;
+        max-height: none;
+      }
+      .pair-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="badge">Supplementary Material &amp; Extended Evaluation</div>
+    <h1>SoK: Data Unlearnability Meets Machine Unlearning for Model Dememorization</h1>
+    <p>Additional experimental results, extended accuracy and membership inference attack (MIA) tables, and recovery attack evaluations across subset-level and class-level unlearning settings.</p>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- Navigation Sidebar -->
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="#sec-overview">Overview</a></li>
+      <li><a href="#sec-unlearnability">1. Additional Analysis of Unlearnability</a></li>
+      <li class="toc-sub"><a href="#fig_test_vit_no_aug_bar">Figure 1: Data Augmentation</a></li>
+      <li class="toc-sub"><a href="#fig_test_various_train_percent">Figure 2: Poisoning Ratio</a></li>
+      <li class="toc-sub"><a href="#tab-countermeasures">Table 1: Countermeasures</a></li>
+      <li><a href="#sec-interaction">2. Unlearnability–Unlearning Interaction</a></li>
+      <li class="toc-sub"><a href="#sub-subset-acc">2.1 Subset-Level Accuracy (Tables 2–5)</a></li>
+      <li class="toc-sub"><a href="#sub-class-acc">2.2 Class-Level Accuracy (Tables 6–9)</a></li>
+      <li class="toc-sub"><a href="#sub-mia-eval">2.3 MIA Recall Evaluation (Tables 10–17)</a></li>
+      <li class="toc-sub"><a href="#sub-mia-plots">2.4 MIA Recall Difference Plots</a></li>
+      <li><a href="#sec-recovery">3. Shallow Dememorization &amp; Recovery</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Document -->
+  <main>
+
+    <!-- Section: Overview & Initial Figures -->
+    <section class="card" id="sec-overview">
+      <h2>Additional Experiment Results</h2>
+      <p>This companion page hosts the extended experimental figures and complete per-class accuracy and membership inference attack (MIA) tables omitted from the main manuscript due to page constraints. Click any table or figure to inspect it in full-resolution zoom mode.</p>
+
+    </section>
+
+    <!-- Section 1: Additional Analysis of Unlearnability -->
+    <section class="card" id="sec-unlearnability">
+      <h2>1. Additional Analysis of Unlearnability</h2>
+
+      <p><span class="lead-in">Impact of Data Augmentation.</span> Standard augmentation consistently improves clean test accuracy for ViT-Tiny trained on protected CIFAR-10, CIFAR-100, and ImageNet data (<a class="ref-link" href="#fig_test_vit_no_aug_bar">Figure 1</a>). The gain is especially large for PUE on CIFAR-10, with similar gains for most methods on CIFAR-100 and ImageNet. Augmentation can thus substantially weaken protection and let unauthorized models learn more clean knowledge.</p>
+<!-- 【加入】Figure 1 放在 Impact of Data Augmentation 之后 -->
+      <div class="artifact-box" id="fig_test_vit_no_aug_bar">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 1</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('figures/test_accuracy_vit_tiny_bar2.svg', 'Figure 1: ViT-Tiny Test Accuracy With and Without Augmentation')">Zoom</button>
+            <a class="btn-sm" href="figures/test_accuracy_vit_tiny_bar2.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 1.</strong> The test accuracy (%) of ViT-Tiny trained on unlearnability-protected data with and without augmentation.
+        </div>
+        <div class="artifact-media">
+          <img src="figures/test_accuracy_vit_tiny_bar2.svg" alt="ViT-Tiny test accuracy with and without augmentation" onclick="openLightbox(this.src, 'Figure 1')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>figures/test_accuracy_vit_tiny_bar2.svg</code> (convert PDF figures to SVG or PNG).</div>
+      </div>
+
+
+      <p><span class="lead-in">Impact of Poisoning Ratio.</span> A single perturbation per class is appealing for practical use of class-wise unlearnability methods. However, protection may depend on how much training data are perturbed (<a class="ref-link" href="#fig_test_various_train_percent">Figure 2</a>). On ImageNet, UE-c needs sufficient coverage for adequate protection, while PUE is more robust at lower coverage. With OPS, unauthorized models can learn more clean knowledge as training includes more protected data. Augmentations such as random cropping can easily weaken pixel-level perturbations on high-resolution images.</p>
+<!-- 【加入】Figure 2 放在 Impact of Poisoning Ratio 之后 -->
+      <div class="artifact-box" id="fig_test_various_train_percent">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 2</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('figures/test_acc_resnet18_various_train_percent.svg', 'Figure 2: ResNet-18 Test Accuracy Across Poisoning Ratios')">Zoom</button>
+            <a class="btn-sm" href="figures/test_acc_resnet18_various_train_percent.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 2.</strong> The test accuracy (%) of ResNet-18 trained on varying amounts of ImageNet-based classwise P-DLC data.
+        </div>
+        <div class="artifact-media narrow">
+          <img src="figures/test_acc_resnet18_various_train_percent.svg" alt="ResNet-18 test accuracy across poisoning ratios" onclick="openLightbox(this.src, 'Figure 2')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>figures/test_acc_resnet18_various_train_percent.svg</code></div>
+      </div>
+
+
+      <p><span class="lead-in">Unlearnability against Countermeasures.</span> We additionally evaluate unlearnability against shortcut squeezing and adversarial training (AT) using ResNet-18 on CIFAR-10. As shown in <a class="ref-link" href="#tab-countermeasures">Table 1</a>, most unlearnability methods fail to prevent unauthorized learning under either countermeasure, whereas OPS remains resilient under AT and shows comparatively lower accuracy under shortcut squeezing.</p>
+
+      <div class="artifact-box" id="tab-countermeasures">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 1</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_countermeasures_resnet18_cifar10.svg', 'Table 1: Countermeasures on ResNet-18 (CIFAR-10)')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_countermeasures_resnet18_cifar10.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 1.</strong> Clean test accuracy (%) of ResNet-18 trained on CIFAR-10 protected by unlearnability methods under shortcut squeezing and adversarial training (AT).
+        </div>
+        <div class="artifact-media narrow">
+          <img src="svg_tables/tab_countermeasures_resnet18_cifar10.svg" alt="Countermeasures table" onclick="openLightbox(this.src, 'Table 1')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_countermeasures_resnet18_cifar10.svg</code></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Additional Analysis of Unlearnability-Unlearning Interaction -->
+    <section class="card" id="sec-interaction">
+      <h2>2. Additional Analysis of Unlearnability–Unlearning Interaction</h2>
+      <p>Alongside the clean counterparts $D_{uc}$ studied in the main text, we compare how protected data $D_u$ and clean data $D_c$ respond to the same unlearning settings. <a class="ref-link" href="#sub-class-acc">Tables 6–9</a> give class-level results for UE-s, TUE, PUE, and OPS, respectively. <a class="ref-link" href="#sub-subset-acc">Tables 2–5</a> give the corresponding subset-level results.</p>
+
+      <h3>Subset-level Unlearning</h3>
+      <p><span class="lead-in">Effects on Unlearnability-Protected Data $D_u$ after unlearning $D_u$.</span> To assess forgetting of the protected data, we compare accuracy on $D_u$ with the retraining baseline and check utility on $D_c$ and $D_t$. Forgetting $D_u$ can require stronger updates than removing residual knowledge revealed by its clean counterparts. None of the tested methods consistently matches retraining on $D_u$ without affecting performance on the remaining data.</p>
+
+      <p><span class="lead-in">Effects on Unlearnability-Protected Data $D_u$ after unlearning $D_c$.</span> For several classes in TUE, UE, and PUE, forgetting $D_c$ with IF also reduces $\mathrm{Acc}_{D_u}$, suggesting that the protected and clean data may share class-discriminative representations. In contrast, the corresponding effect is less pronounced for OPS, where the pixel-level shortcut introduced by OPS is more independent of the class-discriminative features.</p>
+
+      <h3>Class-level Unlearning</h3>
+      <p>FT, SCRUB, and SAMU consistently forget both protected and clean classes. With IF and GA, protected classes $D_u$ generally need stronger updates than clean classes for comparable forgetting. Protection can thus affect class-level unlearning under a fixed setting. An update that forgets clean classes may be less effective on protected classes. One strong enough to forget protected classes may needlessly reduce utility when forgetting clean classes.</p>
+
+      <!-- Subsection 2.1: Subset-level Accuracy Tables -->
+      <h3 id="sub-subset-acc">2.1 Subset-Level Unlearning Accuracy (Tables 2–5)</h3>
+
+      <div class="artifact-box" id="tab_unlearn_acc_on_UE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 2 · Acc · Subset · UE-s</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_acc_on_UE.svg', 'Table 2: Subset-level Accuracy on UE-s')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_acc_on_UE.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 2</strong> Accuracy (%) after subset-level unlearning. Each training class includes UE-s-protected $D_u$ and unmodified $D_c$. $D_{uc}$ denotes the clean counterparts of $D_u$. A rise in $\mathrm{Acc}_{D_{uc}}$ (<span class="red-arrow">&uarr;</span>) suggests that unlearning may be counterproductive. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_acc_on_UE.svg" alt="Table 2" onclick="openLightbox(this.src, 'Table 2')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_acc_on_UE.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_acc_on_TUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 3 · Acc · Subset · TUE</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_acc_on_TUE.svg', 'Table 3: Subset-level Accuracy on TUE')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_acc_on_TUE.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 3</strong> Accuracy (%) after subset-level unlearning. Each training class includes TUE-protected $D_u$ and unmodified $D_c$. $D_{uc}$ denotes the clean counterparts of $D_u$. A rise in $\mathrm{Acc}_{D_{uc}}$ (<span class="red-arrow">&uarr;</span>) suggests that unlearning may be counterproductive. Highlights mark results that match retraining.  &#9661; and &#9651;mark small (weaker) and large (stronger) unlearning updates, respectively.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_acc_on_TUE.svg" alt="Table 3" onclick="openLightbox(this.src, 'Table 3')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_acc_on_TUE.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_acc_on_PUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 4 · Acc · Subset · PUE</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_acc_on_PUE.svg', 'Table 4: Subset-level Accuracy on PUE')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_acc_on_PUE.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 4</strong> Accuracy (%) after subset-level unlearning. Each training class includes PUE-protected $D_u$ and unmodified $D_c$. $D_{uc}$ denotes the clean counterparts of $D_u$. A rise in $\mathrm{Acc}_{D_{uc}}$ (<span class="red-arrow">&uarr;</span>) suggests that unlearning may be counterproductive. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_acc_on_PUE.svg" alt="Table 4" onclick="openLightbox(this.src, 'Table 4')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_acc_on_PUE.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_acc_on_OPS">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 5 · Acc · Subset · OPS</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_acc_on_OPS.svg', 'Table 5: Subset-level Accuracy on OPS')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_acc_on_OPS.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 5</strong> Accuracy (%) after subset-level unlearning. Each training class includes OPS-protected $D_u$ and unmodified $D_c$. $D_{uc}$ denotes the clean counterparts of $D_u$. A rise in $\mathrm{Acc}_{D_{uc}}$ (<span class="red-arrow">&uarr;</span>) suggests that unlearning may be counterproductive. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_acc_on_OPS.svg" alt="Table 5" onclick="openLightbox(this.src, 'Table 5')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_acc_on_OPS.svg</code></div>
+      </div>
+
+      <!-- Subsection 2.2: Class-level Accuracy Tables -->
+      <h3 id="sub-class-acc">2.2 Class-Level Unlearning Accuracy (Tables 6–9)</h3>
+
+      <div class="artifact-box" id="tab_unlearn_class_acc_on_UE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 6 · Acc · Class · UE</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_acc_on_UE.svg', 'Table 6: Class-level Accuracy on UE-s')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_class_acc_on_UE.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 6</strong> Accuracy (%) after class-level unlearning. Training data are UE-s-protected for classes 0–3 and unmodified for classes 4–7. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_class_acc_on_UE.svg" alt="Table 6" onclick="openLightbox(this.src, 'Table 6')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_class_acc_on_UE.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_class_acc_on_TUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 7 · Acc · Class · TUE</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_acc_on_TUE.svg', 'Table 7: Class-level Accuracy on TUE')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_class_acc_on_TUE.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 7</strong> Accuracy (%) after class-level unlearning. Training data are TUE-protected for classes 0–3 and unmodified for classes 4–7. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_class_acc_on_TUE.svg" alt="Table 7" onclick="openLightbox(this.src, 'Table 7')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_class_acc_on_TUE.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_class_acc_on_PUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 8 · Acc · Class · PUE</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_acc_on_PUE.svg', 'Table 8: Class-level Accuracy on PUE')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_class_acc_on_PUE.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 8</strong> Accuracy (%) after class-level unlearning. Training data are PUE-protected for classes 0–3 and unmodified for classes 4–7. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_class_acc_on_PUE.svg" alt="Table 8" onclick="openLightbox(this.src, 'Table 8')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_class_acc_on_PUE.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_class_acc_on_OPS">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 9 · Acc · Class · OPS</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_acc_on_OPS.svg', 'Table 9: Class-level Accuracy on OPS')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_class_acc_on_OPS.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 9</strong> Accuracy (%) after class-level unlearning. Training data are OPS-protected for classes 0–3 and unmodified for classes 4–7. Highlights mark results that match retraining. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_class_acc_on_OPS.svg" alt="Table 9" onclick="openLightbox(this.src, 'Table 9')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_class_acc_on_OPS.svg</code></div>
+      </div>
+
+      <!-- Subsection 2.3: MIA Recall Tables -->
+      <h3 id="sub-mia-eval">2.3 Membership Inference Attack (MIA) Recall Tables (Tables 10–17)</h3>
+
+      <div class="artifact-box" id="tab_unlearn_subset_MIA_on_UE-s">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 10 · MIA · Subset · UE-s</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_subset_MIA_on_UE-s.svg', 'Table 10: Subset-level MIA Recall on UE-s')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_subset_MIA_on_UE-s.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 10</strong> MIA recall on the clean counterparts $D_{uc}$ after training on mixed data including UE-s-protected $D_u$ and unlearning $D_u$ at the subset level. &#9661; and &#9651; mark small (weaker) and large (stronger) unlearning updates, respectively. A dash marks omitted MIA results. Very low $D_c$ and $D_t$ accuracy in <a class="ref-link" href="#tab_unlearn_acc_on_UE">Table 2</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_subset_MIA_on_UE-s.svg" alt="Table 10" onclick="openLightbox(this.src, 'Table 10')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_subset_MIA_on_UE-s.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_class_MIA_on_UE-s">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 11 · MIA · Class · UE-s</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_MIA_on_UE-s.svg', 'Table 11: Class-level MIA Recall on UE-s')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_class_MIA_on_UE-s.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 11</strong> MIA recall after unlearning each class separately. Training uses UE-s-protected $D_u$ for classes 0–3 and unmodified $D_c$ for classes 4–7. We measure recall on the clean counterparts $D_{uc}$ of $D_u$ for classes 0–3 and on $D_c$ for classes 4–7. Very low $D_{tr}$ accuracy in <a class="ref-link" href="#tab_unlearn_class_acc_on_UE">Table 6</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_class_MIA_on_UE-s.svg" alt="Table 11" onclick="openLightbox(this.src, 'Table 11')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_class_MIA_on_UE-s.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_subclass_MIA_on_TUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 12 · MIA · Subset · TUE</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_subclass_MIA_on_TUE.svg', 'Table 12: Subset-level MIA Recall on TUE')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_subclass_MIA_on_TUE.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 12.</strong> MIA recall on the clean counterparts $D_{uc}$ after training on mixed data including TUE-protected $D_u$ and unlearning $D_u$ at the subset level. Very low $D_c$ and $D_t$ accuracy in <a class="ref-link" href="#tab_unlearn_acc_on_TUE">Table 3</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_subclass_MIA_on_TUE.svg" alt="Table 12" onclick="openLightbox(this.src, 'Table 12')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_subclass_MIA_on_TUE.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_class_MIA_on_TUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 13 · MIA · Class · TUE</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_MIA_on_TUE.svg', 'Table 13: Class-level MIA Recall on TUE')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_class_MIA_on_TUE.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 13.</strong> MIA recall after unlearning each class separately. Training uses TUE-protected $D_u$ for classes 0–3 and unmodified $D_c$ for classes 4–7. We measure recall on the clean counterparts $D_{uc}$ of $D_u$ for classes 0–3 and on $D_c$ for classes 4–7. Very low $D_{tr}$ accuracy in <a class="ref-link" href="#tab_unlearn_class_acc_on_TUE">Table 7</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_class_MIA_on_TUE.svg" alt="Table 13" onclick="openLightbox(this.src, 'Table 13')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_class_MIA_on_TUE.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_subclass_MIA_on_PUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 14 · MIA · Subset · PUE</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_subclass_MIA_on_PUE.svg', 'Table 14: Subset-level MIA Recall on PUE')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_subclass_MIA_on_PUE.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 14.</strong> MIA recall on the clean counterparts $D_{uc}$ after training on mixed data including PUE-protected $D_u$ and unlearning $D_u$ at the subset level. Very low $D_c$ and $D_t$ accuracy in <a class="ref-link" href="#tab_unlearn_acc_on_PUE">Table 4</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_subclass_MIA_on_PUE.svg" alt="Table 14" onclick="openLightbox(this.src, 'Table 14')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_subclass_MIA_on_PUE.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_class_MIA_on_PUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 15 · MIA · Class · PUE</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_MIA_on_PUE.svg', 'Table 15: Class-level MIA Recall on PUE')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_class_MIA_on_PUE.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 15.</strong> MIA recall after unlearning each class separately. Training uses PUE-protected $D_u$ for classes 0–3 and unmodified $D_c$ for classes 4–7. We measure recall on the clean counterparts $D_{uc}$ of $D_u$ for classes 0–3 and on $D_c$ for classes 4–7. Very low $D_{tr}$ accuracy in <a class="ref-link" href="#tab_unlearn_class_acc_on_PUE">Table 8</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_class_MIA_on_PUE.svg" alt="Table 15" onclick="openLightbox(this.src, 'Table 15')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_class_MIA_on_PUE.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_subclass_MIA_on_OPS">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 16 · MIA · Subset · OPS</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_subclass_MIA_on_OPS.svg', 'Table 16: Subset-level MIA Recall on OPS')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_subclass_MIA_on_OPS.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 16.</strong> MIA recall on the clean counterparts $D_{uc}$ after training on mixed data including OPS-protected $D_u$ and unlearning $D_u$ at the subset level. Very low $D_c$ and $D_t$ accuracy in <a class="ref-link" href="#tab_unlearn_acc_on_OPS">Table 5</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_subclass_MIA_on_OPS.svg" alt="Table 16" onclick="openLightbox(this.src, 'Table 16')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_subclass_MIA_on_OPS.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="tab_unlearn_class_MIA_on_OPS">
+        <div class="artifact-header">
+          <span class="artifact-tag">Table 17 · MIA · Class · OPS</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('svg_tables/tab_unlearn_class_MIA_on_OPS.svg', 'Table 17: Class-level MIA Recall on OPS')">Zoom</button>
+            <a class="btn-sm" href="svg_tables/tab_unlearn_class_MIA_on_OPS.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 17.</strong> MIA recall after unlearning each class separately. Training uses OPS-protected $D_u$ for classes 0–3 and unmodified $D_c$ for classes 4–7. We measure recall on the clean counterparts $D_{uc}$ of $D_u$ for classes 0–3 and on $D_c$ for classes 4–7. Very low $D_{tr}$ accuracy in <a class="ref-link" href="#tab_unlearn_class_acc_on_OPS">Table 9</a> suggests severe model damage, making recall uninformative. A red arrow (<span class="red-arrow">&uarr;</span>) marks recall above both the pre-unlearning and retrained models' recall.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearn_class_MIA_on_OPS.svg" alt="Table 17" onclick="openLightbox(this.src, 'Table 17')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearn_class_MIA_on_OPS.svg</code></div>
+      </div>
+
+      <!-- Subsection 2.4: MIA Recall Difference Figures -->
+      <h3 id="sub-mia-plots">2.4 Difference in Probability-Based MIA Recall (Figures 3–6)</h3>
+
+      <div class="artifact-box" id="fig_MIA_UE_full">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 3 · MIA Recall Diff · UE-s</span>
+          <!-- <div class="artifact-actions">
+            <a class="btn-sm" href="figures/mia_prob_UE-s_class-level.svg" target="_blank">Class-level SVG</a>
+            <a class="btn-sm" href="figures/mia_prob_UE-s_subset-level.svg" target="_blank">Subset-level SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 3.</strong> Difference in probability-based MIA recall between each post-unlearning model and the retrained baseline, evaluated on the clean counterparts $D_{uc}$ of UE-s-protected data $D_u$ after unlearning $D_u$ at the class level (left) or subset level (right). Positive values indicate higher MIA recall than the retrained baseline. &ldquo;Before&rdquo; denotes the model before unlearning. &#9661; and &#9651; denote weaker and stronger unlearning updates, respectively.
+        </div>
+        <div class="artifact-media">
+          <div class="pair-grid">
+            <div class="pair-item">
+              <img src="figures/mia_prob_UE-s_class-level.svg" alt="MIA UE-s class-level" onclick="openLightbox(this.src, 'Figure 3 (Left): UE-s Class-level')" onerror="handleImgError(this)" />
+              <div class="pair-label">(Left) Class-level</div>
+            </div>
+            <div class="pair-item">
+              <img src="figures/mia_prob_UE-s_subset-level.svg" alt="MIA UE-s subset-level" onclick="openLightbox(this.src, 'Figure 3 (Right): UE-s Subset-level')" onerror="handleImgError(this)" />
+              <div class="pair-label">(Right) Subset-level</div>
+            </div>
+          </div>
+        </div>
+        <div class="missing-note">Missing SVG files: <code>figures/mia_prob_UE-s_class-level.svg</code> / <code>figures/mia_prob_UE-s_subset-level.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="fig_MIA_TUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 4 · MIA Recall Diff · TUE</span>
+          <!-- <div class="artifact-actions">
+            <a class="btn-sm" href="figures/mia_prob_TUE_class-level.svg" target="_blank">Class-level SVG</a>
+            <a class="btn-sm" href="figures/mia_prob_TUE_subset-level.svg" target="_blank">Subset-level SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 4.</strong> Difference in probability-based MIA recall between each post-unlearning model and the retrained baseline, evaluated on the clean counterparts $D_{uc}$ of TUE-protected data $D_u$ after unlearning $D_u$ at the class level (left) or subset level (right).
+        </div>
+        <div class="artifact-media">
+          <div class="pair-grid">
+            <div class="pair-item">
+              <img src="figures/mia_prob_TUE_class-level.svg" alt="MIA TUE class-level" onclick="openLightbox(this.src, 'Figure 4 (Left): TUE Class-level')" onerror="handleImgError(this)" />
+              <div class="pair-label">Class-level</div>
+            </div>
+            <div class="pair-item">
+              <img src="figures/mia_prob_TUE_subset-level.svg" alt="MIA TUE subset-level" onclick="openLightbox(this.src, 'Figure 4 (Right): TUE Subset-level')" onerror="handleImgError(this)" />
+              <div class="pair-label">Subset-level</div>
+            </div>
+          </div>
+        </div>
+        <div class="missing-note">Missing SVG files: <code>figures/mia_prob_TUE_class-level.svg</code> / <code>figures/mia_prob_TUE_subset-level.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="fig_MIA_PUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 5 · MIA Recall Diff · PUE</span>
+          <!-- <div class="artifact-actions">
+            <a class="btn-sm" href="figures/mia_prob_PUE_class-level.svg" target="_blank">Class-level SVG</a>
+            <a class="btn-sm" href="figures/mia_prob_PUE_subset-level.svg" target="_blank">Subset-level SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 5.</strong> Difference in probability-based MIA recall between each post-unlearning model and the retrained baseline, evaluated on the clean counterparts $D_{uc}$ of PUE-protected data $D_u$ after unlearning $D_u$ at the class level (left) or subset level (right).
+        </div>
+        <div class="artifact-media">
+          <div class="pair-grid">
+            <div class="pair-item">
+              <img src="figures/mia_prob_PUE_class-level.svg" alt="MIA PUE class-level" onclick="openLightbox(this.src, 'Figure 5 (Left): PUE Class-level')" onerror="handleImgError(this)" />
+              <div class="pair-label">Class-level</div>
+            </div>
+            <div class="pair-item">
+              <img src="figures/mia_prob_PUE_subset-level.svg" alt="MIA PUE subset-level" onclick="openLightbox(this.src, 'Figure 5 (Right): PUE Subset-level')" onerror="handleImgError(this)" />
+              <div class="pair-label">Subset-level</div>
+            </div>
+          </div>
+        </div>
+        <div class="missing-note">Missing SVG files: <code>figures/mia_prob_PUE_class-level.svg</code> / <code>figures/mia_prob_PUE_subset-level.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="fig_MIA_OPS">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 6 · MIA Recall Diff · OPS</span>
+          <!-- <div class="artifact-actions">
+            <a class="btn-sm" href="figures/mia_prob_OPS_class-level.svg" target="_blank">Class-level SVG</a>
+            <a class="btn-sm" href="figures/mia_prob_OPS_subset-level.svg" target="_blank">Subset-level SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 6.</strong> Difference in probability-based MIA recall between each post-unlearning model and the retrained baseline, evaluated on the clean counterparts $D_{uc}$ of OPS-protected data $D_u$ after unlearning $D_u$ at the class level (left) or subset level (right).
+        </div>
+        <div class="artifact-media">
+          <div class="pair-grid">
+            <div class="pair-item">
+              <img src="figures/mia_prob_OPS_class-level.svg" alt="MIA OPS class-level" onclick="openLightbox(this.src, 'Figure 6 (Left): OPS Class-level')" onerror="handleImgError(this)" />
+              <div class="pair-label">Class-level</div>
+            </div>
+            <div class="pair-item">
+              <img src="figures/mia_prob_OPS_subset-level.svg" alt="MIA OPS subset-level" onclick="openLightbox(this.src, 'Figure 6 (Right): OPS Subset-level')" onerror="handleImgError(this)" />
+              <div class="pair-label">Subset-level</div>
+            </div>
+          </div>
+        </div>
+        <div class="missing-note">Missing SVG files: <code>figures/mia_prob_OPS_class-level.svg</code> / <code>figures/mia_prob_OPS_subset-level.svg</code></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Shallow Dememorization & Recovery Attacks -->
+    <section class="card" id="sec-recovery">
+      <h2>3. Evaluation of Shallow Dememorization &amp; Recovery Attacks</h2>
+      <p>Additional results of recovery attacks against unlearned classifiers across vision and language benchmarks are presented in <a class="ref-link" href="#fig_Recovery_TUE">Figures 7–12</a>.</p>
+
+      <div class="artifact-box" id="fig_Recovery_TUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 7 · Recovery · TUE</span>
+          <!-- <div class="artifact-actions">
+            <a class="btn-sm" href="figures/recovery_TUE_class0_single.svg" target="_blank">Class 0 SVG</a>
+            <a class="btn-sm" href="figures/recovery_TUE_class5_single.svg" target="_blank">Class 5 SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 7.</strong> Recovery attacks against unlearned classifiers trained on TUE from <a class="ref-link" href="#tab_unlearn_class_acc_on_TUE">Table 7</a>. (a) Recovery attack against the unlearned model with class 0 (TUE) removed, &ldquo;clean&rdquo; represents the pre-unlearning model where class 0 was trained with clean data. (b) Recovery attack against the unlearned model with class 5 (clean) removed.
+        </div>
+        <div class="artifact-media">
+          <div class="pair-grid">
+            <div class="pair-item">
+              <img src="figures/recovery_TUE_class0_single.svg" alt="Recovery TUE Class 0" onclick="openLightbox(this.src, 'Figure 7(a): TUE Class 0')" onerror="handleImgError(this)" />
+              <div class="pair-label">(a) Class 0 (TUE) removed</div>
+            </div>
+            <div class="pair-item">
+              <img src="figures/recovery_TUE_class5_single.svg" alt="Recovery TUE Class 5" onclick="openLightbox(this.src, 'Figure 7(b): TUE Class 5')" onerror="handleImgError(this)" />
+              <div class="pair-label">(b) Class 5 (clean) removed</div>
+            </div>
+          </div>
+        </div>
+        <div class="missing-note">Missing SVG files: <code>figures/recovery_TUE_class0.svg</code> / <code>figures/recovery_TUE_class5.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="fig_Recovery_UE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 8 · Recovery · UE</span>
+          <!-- <div class="artifact-actions">
+            <a class="btn-sm" href="figures/recovery_UE_class0_single.svg" target="_blank">Class 0 SVG</a>
+            <a class="btn-sm" href="figures/recovery_UE_class5_single.svg" target="_blank">Class 5 SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 8.</strong> Recovery attacks against unlearned classifiers trained on UE from <a class="ref-link" href="#tab_unlearn_class_acc_on_UE">Table 6</a>. (a) Recovery attack against the unlearned model with class 0 (UE) removed, &ldquo;clean&rdquo; represents the pre-unlearning model where class 0 was trained with clean data. (b) Recovery attack against the unlearned model with class 5 (clean) removed.
+        </div>
+        <div class="artifact-media">
+          <div class="pair-grid">
+            <div class="pair-item">
+              <img src="figures/recovery_UE_class0_single.svg" alt="Recovery UE Class 0" onclick="openLightbox(this.src, 'Figure 8(a): UE Class 0')" onerror="handleImgError(this)" />
+              <div class="pair-label">(a) Class 0 (UE) removed</div>
+            </div>
+            <div class="pair-item">
+              <img src="figures/recovery_UE_class5_single.svg" alt="Recovery UE Class 5" onclick="openLightbox(this.src, 'Figure 8(b): UE Class 5')" onerror="handleImgError(this)" />
+              <div class="pair-label">(b) Class 5 (clean) removed</div>
+            </div>
+          </div>
+        </div>
+        <div class="missing-note">Missing SVG files: <code>figures/recovery_UE_class0.svg</code> / <code>figures/recovery_UE_class5.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="fig_Recovery_PUE">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 9 · Recovery · PUE</span>
+          <!-- <div class="artifact-actions">
+            <a class="btn-sm" href="figures/recovery_PUE_class3_single.svg" target="_blank">Class 3 SVG</a>
+            <a class="btn-sm" href="figures/recovery_PUE_class6_single.svg" target="_blank">Class 6 SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 9.</strong> Recovery attacks against unlearned classifiers trained on PUE from <a class="ref-link" href="#tab_unlearn_class_acc_on_PUE">Table 8</a>. (a) Recovery attack against the unlearned model with class 3 (PUE) removed, &ldquo;clean&rdquo; represents the pre-unlearning model where class 3 was trained with clean data. (b) Recovery attack against the unlearned model with class 6 (clean) removed.
+        </div>
+        <div class="artifact-media">
+          <div class="pair-grid">
+            <div class="pair-item">
+              <img src="figures/recovery_PUE_class3_single.svg" alt="Recovery PUE Class 3" onclick="openLightbox(this.src, 'Figure 9(a): PUE Class 3')" onerror="handleImgError(this)" />
+              <div class="pair-label">(a) Class 3 (PUE) removed</div>
+            </div>
+            <div class="pair-item">
+              <img src="figures/recovery_PUE_class6_single.svg" alt="Recovery PUE Class 6" onclick="openLightbox(this.src, 'Figure 9(b): PUE Class 6')" onerror="handleImgError(this)" />
+              <div class="pair-label">(b) Class 6 (clean) removed</div>
+            </div>
+          </div>
+        </div>
+        <div class="missing-note">Missing SVG files: <code>figures/recovery_PUE_class3.svg</code> / <code>figures/recovery_PUE_class6.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="fig_Recovery_OPS">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 10 · Recovery · OPS</span>
+          <!-- <div class="artifact-actions">
+            <a class="btn-sm" href="figures/recovery_OPS_class3_single.svg" target="_blank">Class 3 SVG</a>
+            <a class="btn-sm" href="figures/recovery_OPS_class6_single.svg" target="_blank">Class 6 SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 10.</strong> Recovery attacks against unlearned classifiers trained on OPS from <a class="ref-link" href="#tab_unlearn_class_acc_on_OPS">Table 9</a>. (a) Recovery attack against the unlearned model with class 3 (OPS) removed, &ldquo;clean&rdquo; represents the pre-unlearning model where class 3 was trained with clean data. (b) Recovery attack against the unlearned model with class 6 (clean) removed.
+        </div>
+        <div class="artifact-media">
+          <div class="pair-grid">
+            <div class="pair-item">
+              <img src="figures/recovery_OPS_class3_single.svg" alt="Recovery OPS Class 3" onclick="openLightbox(this.src, 'Figure 10(a): OPS Class 3')" onerror="handleImgError(this)" />
+              <div class="pair-label">(a) Class 3 (OPS) removed</div>
+            </div>
+            <div class="pair-item">
+              <img src="figures/recovery_OPS_class6_single.svg" alt="Recovery OPS Class 6" onclick="openLightbox(this.src, 'Figure 10(b): OPS Class 6')" onerror="handleImgError(this)" />
+              <div class="pair-label">(b) Class 6 (clean) removed</div>
+            </div>
+          </div>
+        </div>
+        <div class="missing-note">Missing SVG files: <code>figures/recovery_OPS_class3.svg</code> / <code>figures/recovery_OPS_class6.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="fig_Recovery_on_Regtext_Mistral">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 11 · Recovery · Regtext (Mistral-v0.3-7B)</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('figures/recovery_accuracy_usenix_Mistral.svg', 'Figure 11: Recovery Attack on Regtext (Mistral-v0.3-7B)')">Zoom</button>
+            <a class="btn-sm" href="figures/recovery_accuracy_usenix_Mistral.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 11.</strong> Recovery attack against unlearned models trained on Regtext using Mistral-v0.3-7B.
+        </div>
+        <div class="artifact-media">
+          <img src="figures/recovery_accuracy_usenix_Mistral.svg" alt="Recovery attack on Regtext Mistral-v0.3-7B" onclick="openLightbox(this.src, 'Figure 11')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>figures/recovery_accuracy_usenix_Mistral.svg</code></div>
+      </div>
+
+      <div class="artifact-box" id="fig_Recovery_on_Regtext_Qwen">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 12 · Recovery · Regtext (Qwen3-8B)</span>
+          <!-- <div class="artifact-actions">
+            <button class="btn-sm" onclick="openLightbox('figures/recovery_accuracy_usenix_Qwen.svg', 'Figure 12: Recovery Attack on Regtext (Qwen3-8B)')">Zoom</button>
+            <a class="btn-sm" href="figures/recovery_accuracy_usenix_Qwen.svg" target="_blank">Open SVG</a>
+          </div> -->
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 12.</strong> Recovery attack against unlearned models trained on Regtext using Qwen3-8B.
+        </div>
+        <div class="artifact-media">
+          <img src="figures/recovery_accuracy_usenix_Qwen.svg" alt="Recovery attack on Regtext Qwen3-8B" onclick="openLightbox(this.src, 'Figure 12')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>figures/recovery_accuracy_usenix_Qwen.svg</code></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-toolbar" onclick="event.stopPropagation()">
+    <span id="lightbox-title">Preview</span>
+    <button class="lightbox-close" onclick="forceCloseLightbox()">Close (Esc)</button>
+  </div>
+  <div class="lightbox-stage" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="Full resolution preview" />
+  </div>
+</div>
+
+<footer>
+  Companion Supplementary Page &middot; SoK: Data Unlearnability Meets Machine Unlearning for Model Dememorization
+</footer>
+
+<script>
+  function openLightbox(src, title) {
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-title').textContent = title || 'Full Resolution Preview';
+    lb.classList.add('open');
+  }
+
+  function closeLightbox(e) {
+    if (e.target.id === 'lightbox') {
+      forceCloseLightbox();
+    }
+  }
+
+  function forceCloseLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lightbox-img').src = '';
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      forceCloseLightbox();
+    }
+  });
+
+  function handleImgError(img) {
+    img.style.display = 'none';
+    const box = img.closest('.artifact-box');
+    if (box) {
+      const note = box.querySelector('.missing-note');
+      if (note) note.style.display = 'block';
+    }
+  }
+</script>
+
+</body>
+</html>
