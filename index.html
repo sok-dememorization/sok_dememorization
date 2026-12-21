@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Additional Experiment Results — SoK: Data Unlearnability Meets Machine Unlearning</title>
+
+  <!-- MathJax for rendering inline LaTeX math ($D_u$, $D_{uc}$, \triangledown, etc.) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      color: #e0e7ff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 860px;
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar TOC */
+    aside.toc {
+      position: sticky;
+      top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 3rem);
+      overflow-y: auto;
+    }
+
+    aside.toc h2 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 0.75rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    aside.toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    aside.toc li {
+      margin-bottom: 0.35rem;
+    }
+
+    aside.toc li.toc-sub {
+      padding-left: 0.85rem;
+      font-size: 0.86rem;
+    }
+
+    aside.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    aside.toc a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    section.card h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    section.card h3 {
+      margin-top: 1.6rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.12rem;
+      color: #1e293b;
+    }
+
+    p {
+      margin: 0 0 1rem 0;
+    }
+
+    .lead-in {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    a.ref-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a.ref-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Table & Figure Cards */
+    .artifact-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin: 1.5rem 0;
+      overflow: hidden;
+    }
+
+    .artifact-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1.1rem;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .artifact-tag {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+
+    .artifact-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-sm {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .artifact-caption {
+      padding: 0.85rem 1.15rem 0.25rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .artifact-caption strong {
+      color: #0f172a;
+    }
+
+    .red-arrow {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .artifact-media {
+      padding: 0.75rem 1.15rem 1.15rem;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .artifact-media img {
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+      cursor: zoom-in;
+      border-radius: 4px;
+    }
+
+    .artifact-media.narrow img {
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    /* Two side-by-side artifact boxes in one row */
+    .side-by-side-boxes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: stretch;
+      margin: 1.5rem 0;
+    }
+
+    .side-by-side-boxes .artifact-box {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-by-side-boxes .artifact-media {
+      margin-top: auto;
+    }
+
+    .pair-item {
+      text-align: center;
+    }
+
+    .pair-item img {
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .pair-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .data-table-wrap {
+      padding: 0.75rem 1.15rem 1.15rem;
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      white-space: nowrap;
+    }
+
+    table.data-table th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    table.data-table td:first-child,
+    table.data-table th:first-child {
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .missing-note {
+      display: none;
+      padding: 0.75rem 1rem;
+      margin: 0.5rem 1.15rem 1rem;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.88);
+      padding: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-toolbar {
+      width: 100%;
+      max-width: 1400px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f8fafc;
+      margin-bottom: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .lightbox-close {
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lightbox-stage {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 1rem;
+      max-width: 96vw;
+      max-height: 85vh;
+      overflow: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .lightbox-stage img {
+      display: block;
+      max-width: none;
+      width: auto;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      aside.toc {
+        position: static;
+        max-height: none;
+      }
+      .pair-grid,
+      .side-by-side-boxes {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="badge">Supplementary Material &amp; Extended Evaluation</div>
+    <h1>SoK: Data Unlearnability Meets Machine Unlearning for Model Dememorization</h1>
+    <p>Additional experimental results, extended accuracy and membership inference attack (MIA) tables, and recovery attack evaluations across subset-level and class-level unlearning settings.</p>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- Navigation Sidebar -->
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="#sec-overview">Overview</a></li>
+      <li><a href="#sec-unlearnability">1. Additional Analysis of Unlearnability</a></li>
+      <li class="toc-sub"><a href="#tab-unlearnability-efficacy">Table: Unlearnability Efficacy</a></li>
+      <li class="toc-sub"><a href="#fig_test_vit_no_aug_bar">Figure 1: Data Augmentation</a></li>
+      <li class="toc-sub"><a href="#fig_test_various_train_percent">Figure 2: Poisoning Ratio</a></li>
+      <li class="toc-sub"><a href="#tab-countermeasures">Table 1: Countermeasures</a></li>
+      <li><a href="#sec-interaction">2. Unlearnability–Unlearning Interaction</a></li>
+      <li class="toc-sub"><a href="#sub-subset-acc">2.1 Subset-Level Accuracy (Tables 2–5)</a></li>
+      <li class="toc-sub"><a href="#sub-class-acc">2.2 Class-Level Accuracy (Tables 6–9)</a></li>
+      <li class="toc-sub"><a href="#sub-mia-eval">2.3 MIA Recall Evaluation (Tables 10–17)</a></li>
+      <li class="toc-sub"><a href="#sub-mia-plots">2.4 MIA Recall Difference Plots</a></li>
+      <li class="toc-sub"><a href="#sub-svc-dist">2.5 SVC Output Distinguishability</a></li>
+      <li><a href="#sec-recovery">3. Shallow Dememorization &amp; Recovery</a></li>
+      <li class="toc-sub"><a href="#fig_main_6">Figure 6: Parametric Robustness</a></li>
+      <li class="toc-sub"><a href="#tab_main_5">Table 5: REGTEXT Unlearning</a></li>
+      <li class="toc-sub"><a href="#fig_main_7">Figure 7: LLM Shallow Dememorization</a></li>
+      <li class="toc-sub"><a href="#tab_main_7">Table 7: Certified Upper Bounds</a></li>
+      <li class="toc-sub"><a href="#sub-densenet">3.1 DenseNet-121 Results (Table 25 &amp; Fig. 20)</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Document -->
+  <main>
+
+    <!-- Section: Overview & Initial Figures -->
+    <section class="card" id="sec-overview">
+      <h2>Additional Experiment Results</h2>
+      <p>This companion page hosts the extended experimental figures and complete per-class accuracy and membership inference attack (MIA) tables omitted from the main manuscript due to page constraints. Click any table or figure to inspect it in full-resolution zoom mode.</p>
+    </section>
+
+    <!-- Section 1: Additional Analysis of Unlearnability -->
+    <section class="card" id="sec-unlearnability">
+      <h2>1. Additional Analysis of Unlearnability</h2>
+
+      <div class="artifact-box" id="tab-unlearnability-efficacy">
+        <div class="artifact-header">
+          <span class="artifact-tag">Main Paper Table 2 · Unlearnability Efficacy</span>
+        </div>
+        <div class="artifact-caption">
+          <strong>Table 2 (Main Paper).</strong> The test accuracy (%) of classifiers trained on unlearnability data.
+        </div>
+        <div class="artifact-media">
+          <img src="svg_tables/tab_unlearnability_test_acc.svg" alt="The test accuracy (%) of classifiers trained on unlearnability data" onclick="openLightbox(this.src, 'Main Paper Table 2: Unlearnability Efficacy')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">Missing file: <code>svg_tables/tab_unlearnability_test_acc.svg</code></div>
+      </div>
+
+      <p><span class="lead-in">Impact of Data Augmentation.</span> Standard augmentation consistently improves clean test accuracy for ViT-Tiny trained on protected CIFAR-10, CIFAR-100, and ImageNet data (<a class="ref-link" href="#fig_test_vit_no_aug_bar">Figure 1</a>). The gain is especially large for PUE on CIFAR-10, with similar gains for most methods on CIFAR-100 and ImageNet. Augmentation can thus substantially weaken protection and let unauthorized models learn more clean knowledge.</p>
+
+      <div class="artifact-box" id="fig_test_vit_no_aug_bar">
+        <div class="artifact-header">
+          <span class="artifact-tag">Figure 1</span>
+        </div>
+        <div class="artifact-caption">
+          <strong>Figure 1.</strong> The test accuracy (%) of ViT-Tiny trained on unlearnability-protected data with and without augmentation.
+        </div>
+        <div class="artifact-media">
+          <img src="figures/test_accuracy_vit_tiny_bar2.svg" alt="ViT-Tiny test accuracy with and without augmentation" onclick="openLightbox(this.src, 'Figure 1')" onerror="handleImgError(this)" />
+        </div>
+        <div class="missing-note">
